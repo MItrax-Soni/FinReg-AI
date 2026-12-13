@@ -1,0 +1,43 @@
+{
+ "key": "us-12cfr53.3",
+ "authority": "OCC",
+ "jurisdiction": "US",
+ "category": "cybersecurity",
+ "category_source": "curator",
+ "applicable_entities": [
+  "national banks",
+  "federal savings associations",
+  "bank service providers"
+ ],
+ "verification_status": "verified_official_source",
+ "snapshot_created_at": "2026-12-13T17:52:09.579778+00:00",
+ "citation": "12 CFR 53.3",
+ "title": "Notification",
+ "document_url": "https://www.ecfr.gov/current/title-12/section-53.3",
+ "publication_date": null,
+ "effective_date": "2022-04-01",
+ "last_updated_date": "2022-04-01",
+ "ingestion_method": "official_api",
+ "source_system": "eCFR Versioner API",
+ "date_semantics": "publication_date = earliest Federal Register date in the eCFR source note; effective_date = date the current eCFR version took effect.",
+ "versions": [
+  {
+   "version_label": "eCFR version effective 2022-04-01",
+   "version_date": "2022-04-01",
+   "amendment_date": "2022-04-01",
+   "heading": "§ 53.3 Notification.",
+   "source_url": "https://www.ecfr.gov/on/2022-04-01/title-12/section-53.3",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2022-04-01/title-12.xml?part=53&section=53.3",
+   "retrieved_at": "2026-12-13T17:52:09.578633+00:00",
+   "checksum": "448e49a260aff6696a5ab97d69944004d5d7f490ccdb574012dac04f928e3416",
+   "source_note": "",
+   "paragraphs": [
+    [
+     "A banking organization must notify the appropriate OCC supervisory office, or OCC-designated point of contact, about a notification incident through email, telephone, or other similar methods that the OCC may prescribe. The OCC must receive this notification from the banking organization as soon as possible and no later than 36 hours after the banking organization determines that a notification incident has occurred.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-12cfr53.3/2022-04-01.xml"
+  }
+ ]
+}

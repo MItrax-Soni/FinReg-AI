@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* FinReg AI — institutional dark theme. Midnight navy surfaces, graphite panels, electric cyan
+   accent, restrained violet for AI features, reserved status colours for severity. */
+@theme {
+  --color-ink-950: #050912;
+  --color-ink-900: #0a1020;
+  --color-ink-850: #0d1528;
+  --color-ink-800: #111b31;
+  --color-ink-700: #18243d;
+  --color-ink-600: #22304d;
+  --color-line: #1e2a44;
+  --color-line-strong: #2c3b5c;
+  --color-text: #e6ecf5;
+  --color-text-2: #a3b0c7;
+  --color-text-3: #6f7d96;
+  --color-cyan: #22d3ee;
+  --color-cyan-dim: #0e7490;
+  --color-violet: #a78bfa;
+  --color-violet-dim: #5b45b0;
+  --color-sev-critical: #dc3c3d;
+  --color-sev-high: #f18a59;
+  --color-sev-medium: #fbb315;
+  --color-sev-low: #60a5fa;
+  --color-sev-info: #94a3b8;
+  --color-good: #0aac23;
+  --color-series-us: #338ced;
+  --color-series-in: #e76624;
+  --color-series-3: #00a888;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-text);
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(34, 211, 238, 0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(167, 139, 250, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(17, 27, 49, 0.92), rgba(13, 21, 40, 0.92));
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 8px;
+}
+
+.prose-reg p {
+  margin: 0.4rem 0;
+}
+
+mark.diff-add,
+ins.diff-ins {
+  text-decoration: none;
+  background: rgba(10, 172, 35, 0.22);
+  color: #b8f5c4;
+  border-radius: 3px;
+}
+mark.diff-del,
+del.diff-del {
+  background: rgba(220, 60, 61, 0.22);
+  color: #ffc2c2;
+  text-decoration: line-through;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

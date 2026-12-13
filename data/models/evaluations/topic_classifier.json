@@ -1,0 +1,49 @@
+{
+ "deployed": false,
+ "deployment_rule": "deploy only if grouped-CV macro-F1 >= keyword baseline",
+ "task": "topic_classification",
+ "n_clauses": 1627,
+ "n_regulations": 28,
+ "classes": [
+  "aml_cft",
+  "consumer_protection",
+  "cybersecurity",
+  "data_privacy",
+  "digital_lending",
+  "fraud",
+  "kyc_cdd",
+  "outsourcing_third_party",
+  "payments",
+  "record_keeping",
+  "risk_management"
+ ],
+ "class_counts": {
+  "digital_lending": 109,
+  "outsourcing_third_party": 250,
+  "kyc_cdd": 363,
+  "risk_management": 224,
+  "cybersecurity": 288,
+  "consumer_protection": 29,
+  "payments": 12,
+  "data_privacy": 94,
+  "aml_cft": 72,
+  "record_keeping": 151,
+  "fraud": 35
+ },
+ "cv": "GroupKFold(n_splits=5) grouped by regulation",
+ "metrics": {
+  "supervised_tfidf_lr": {
+   "accuracy": 0.1082,
+   "macro_f1": 0.0704
+  },
+  "keyword_baseline": {
+   "accuracy": 0.3639,
+   "macro_f1": 0.3822
+  },
+  "embedding_zero_shot": {
+   "accuracy": 0.4057,
+   "macro_f1": 0.3445
+  }
+ },
+ "caveat": "Labels are distant (each clause inherits its regulation's curator category), so clause-level label noise is substantial and several classes have only 1\u20133 regulations; grouped CV means some classes are unseen in training folds. Numbers measure agreement with document-level categories, not clause-level accuracy."
+}

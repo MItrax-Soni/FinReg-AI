@@ -1,0 +1,113 @@
+{
+ "key": "us-17cfr275.206(4)-7",
+ "authority": "SEC",
+ "jurisdiction": "US",
+ "category": "risk_management",
+ "category_source": "curator",
+ "applicable_entities": [
+  "registered investment advisers"
+ ],
+ "verification_status": "verified_official_source",
+ "snapshot_created_at": "2026-12-13T17:51:59.572059+00:00",
+ "citation": "17 CFR 275.206(4)-7",
+ "title": "Compliance procedures and practices",
+ "document_url": "https://www.ecfr.gov/current/title-17/section-275.206(4)-7",
+ "publication_date": "2003-12-24",
+ "effective_date": "2024-11-19",
+ "last_updated_date": "2024-11-19",
+ "ingestion_method": "official_api",
+ "source_system": "eCFR Versioner API",
+ "date_semantics": "publication_date = earliest Federal Register date in the eCFR source note; effective_date = date the current eCFR version took effect.",
+ "versions": [
+  {
+   "version_label": "eCFR version effective 2023-09-14",
+   "version_date": "2023-09-14",
+   "amendment_date": "2023-09-14",
+   "heading": "§ 275.206(4)-7 Compliance procedures and practices.",
+   "source_url": "https://www.ecfr.gov/on/2023-09-14/title-17/section-275.206(4)-7",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2023-09-14/title-17.xml?part=275&section=275.206(4)-7",
+   "retrieved_at": "2026-12-13T17:51:54.374162+00:00",
+   "checksum": "1fb107e135167f22661234779829b563cef19d135d7e816df7a906c7b094d1bc",
+   "source_note": "[68 FR 74730, Dec. 24, 2003]",
+   "paragraphs": [
+    [
+     "If you are an investment adviser registered or required to be registered under section 203 of the Investment Advisers Act of 1940 (15 U.S.C. 80b-3), it shall be unlawful within the meaning of section 206 of the Act (15 U.S.C. 80b-6) for you to provide investment advice to clients unless you:",
+     "text"
+    ],
+    [
+     "(a) Policies and procedures. Adopt and implement written policies and procedures reasonably designed to prevent violation, by you and your supervised persons, of the Act and the rules that the Commission has adopted under the Act;",
+     "text"
+    ],
+    [
+     "(b) Annual review. Review, no less frequently than annually, the adequacy of the policies and procedures established pursuant to this section and the effectiveness of their implementation; and",
+     "text"
+    ],
+    [
+     "(c) Chief compliance officer. Designate an individual (who is a supervised person) responsible for administering the policies and procedures that you adopt under paragraph (a) of this section.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-17cfr275.206(4)-7/2023-09-14.xml"
+  },
+  {
+   "version_label": "eCFR version effective 2023-11-13",
+   "version_date": "2023-11-13",
+   "amendment_date": "2023-11-13",
+   "heading": "§ 275.206(4)-7 Compliance procedures and practices.",
+   "source_url": "https://www.ecfr.gov/on/2023-11-13/title-17/section-275.206(4)-7",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2023-11-13/title-17.xml?part=275&section=275.206(4)-7",
+   "retrieved_at": "2026-12-13T17:51:59.336956+00:00",
+   "checksum": "61d0e72291ebc615d3c4da68a83ad5831a11962fa5a238883e707248fe61a5b7",
+   "source_note": "[68 FR 74730, Dec. 24, 2003, as amended at 88 FR 63386, Sept. 14, 2023]",
+   "paragraphs": [
+    [
+     "If you are an investment adviser registered or required to be registered under section 203 of the Investment Advisers Act of 1940 (15 U.S.C. 80b-3), it shall be unlawful within the meaning of section 206 of the Act (15 U.S.C. 80b-6) for you to provide investment advice to clients unless you:",
+     "text"
+    ],
+    [
+     "(a) Policies and procedures. Adopt and implement written policies and procedures reasonably designed to prevent violation, by you and your supervised persons, of the Act and the rules that the Commission has adopted under the Act;",
+     "text"
+    ],
+    [
+     "(b) Annual review. Review and document in writing, no less frequently than annually, the adequacy of the policies and procedures established pursuant to this section and the effectiveness of their implementation; and",
+     "text"
+    ],
+    [
+     "(c) Chief compliance officer. Designate an individual (who is a supervised person) responsible for administering the policies and procedures that you adopt under paragraph (a) of this section.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-17cfr275.206(4)-7/2023-11-13.xml"
+  },
+  {
+   "version_label": "eCFR version effective 2024-11-19",
+   "version_date": "2024-11-19",
+   "amendment_date": "2024-11-19",
+   "heading": "§ 275.206(4)-7 Compliance procedures and practices.",
+   "source_url": "https://www.ecfr.gov/on/2024-11-19/title-17/section-275.206(4)-7",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2024-11-19/title-17.xml?part=275&section=275.206(4)-7",
+   "retrieved_at": "2026-12-13T17:51:59.571293+00:00",
+   "checksum": "7b8360a71bf236c17f18c6e5f4eea3005e9daf5eac560cdf63839eb5615f2c1f",
+   "source_note": "[68 FR 74730, Dec. 24, 2003, as amended at 88 FR 63386, Sept. 14, 2023; 89 FR 91253, Nov. 19, 2024]",
+   "paragraphs": [
+    [
+     "If you are an investment adviser registered or required to be registered under section 203 of the Investment Advisers Act of 1940 (15 U.S.C. 80b-3), it shall be unlawful within the meaning of section 206 of the Act (15 U.S.C. 80b-6) for you to provide investment advice to clients unless you:",
+     "text"
+    ],
+    [
+     "(a) Policies and procedures. Adopt and implement written policies and procedures reasonably designed to prevent violation, by you and your supervised persons, of the Act and the rules that the Commission has adopted under the Act;",
+     "text"
+    ],
+    [
+     "(b) Annual review. Review, no less frequently than annually, the adequacy of the policies and procedures established pursuant to this section and the effectiveness of their implementation; and",
+     "text"
+    ],
+    [
+     "(c) Chief compliance officer. Designate an individual (who is a supervised person) responsible for administering the policies and procedures that you adopt under paragraph (a) of this section.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-17cfr275.206(4)-7/2024-11-19.xml"
+  }
+ ]
+}

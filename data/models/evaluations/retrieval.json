@@ -1,0 +1,45 @@
+{
+ "task": "retrieval",
+ "n_queries": 32,
+ "relevance": "regulation-level",
+ "results": {
+  "bm25_only": {
+   "recall@1": 0.9375,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 0.9688,
+   "ndcg@10": 0.9611,
+   "latency_ms_per_query": 2.2
+  },
+  "dense_only": {
+   "recall@1": 1.0,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 1.0,
+   "ndcg@10": 0.9809,
+   "latency_ms_per_query": 33.2
+  },
+  "hybrid": {
+   "recall@1": 1.0,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 1.0,
+   "ndcg@10": 0.9809,
+   "latency_ms_per_query": 34.6
+  },
+  "hybrid_rerank": {
+   "recall@1": 1.0,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 1.0,
+   "ndcg@10": 0.9799,
+   "latency_ms_per_query": 1313.2
+  }
+ },
+ "data_provenance": "developer_annotated",
+ "caveat": "Small developer-annotated set (regulation-level relevance); indicative only."
+}

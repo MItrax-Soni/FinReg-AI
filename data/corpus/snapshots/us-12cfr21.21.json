@@ -1,0 +1,74 @@
+{
+ "key": "us-12cfr21.21",
+ "authority": "OCC",
+ "jurisdiction": "US",
+ "category": "aml_cft",
+ "category_source": "curator",
+ "applicable_entities": [
+  "national banks",
+  "federal savings associations"
+ ],
+ "verification_status": "verified_official_source",
+ "snapshot_created_at": "2026-12-13T17:52:04.583336+00:00",
+ "citation": "12 CFR 21.21",
+ "title": "Procedures for monitoring Bank Secrecy Act (BSA) compliance",
+ "document_url": "https://www.ecfr.gov/current/title-12/section-21.21",
+ "publication_date": "1987-01-27",
+ "effective_date": "2017-01-01",
+ "last_updated_date": "2017-01-01",
+ "ingestion_method": "official_api",
+ "source_system": "eCFR Versioner API",
+ "date_semantics": "publication_date = earliest Federal Register date in the eCFR source note; effective_date = date the current eCFR version took effect.",
+ "versions": [
+  {
+   "version_label": "eCFR version effective 2017-01-01",
+   "version_date": "2017-01-01",
+   "amendment_date": "2017-01-01",
+   "heading": "§ 21.21 Procedures for monitoring Bank Secrecy Act (BSA) compliance.",
+   "source_url": "https://www.ecfr.gov/on/2017-01-01/title-12/section-21.21",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2017-01-01/title-12.xml?part=21&section=21.21",
+   "retrieved_at": "2026-12-13T17:52:04.582374+00:00",
+   "checksum": "1118dc07cbc5a7441a3657ff2472390a8ee47d50f97b95cecd3e0ac19028fc81",
+   "source_note": "[52 FR 2859, Jan. 27, 1987, as amended at 68 FR 25111, May 9, 2003; 76 FR 6687, Feb. 8, 2011; 79 FR 28399, May 16, 2014]",
+   "paragraphs": [
+    [
+     "(a) Purpose. This subpart is issued to assure that all national banks and savings associations establish and maintain procedures reasonably designed to assure and monitor their compliance with the requirements of subchapter II of chapter 53 of title 31, United States Code, and the implementing regulations promulgated thereunder by the Department of the Treasury at 31 CFR Chapter X.",
+     "text"
+    ],
+    [
+     "(b) Definition of savings association. For purposes of this subpart C, the term savings association means a savings association as defined in section 3 of the Federal Deposit Insurance Act (FDI Act), the deposits of which are insured by the Federal Deposit Insurance Corporation. It includes a Federal savings association or Federal savings bank, chartered under section 5 of the FDI Act, or a building and loan, savings and loan, or homestead association, or a cooperative bank (other than a cooperative bank which is a state bank as defined in section 3(a)(2) of the FDI Act) organized and operating according to the laws of the state in which it is chartered or organized, or a corporation (other than a bank as defined in section 3(a)(1) of the FDI Act) that the Board of Directors of the Federal Deposit Insurance Corporation and the Comptroller jointly determine to be operating substantially in the same manner as a savings association.",
+     "text"
+    ],
+    [
+     "(c) Establishment of a BSA compliance program—(1) Program requirement. Each national bank and each savings association shall develop and provide for the continued administration of a program reasonably designed to assure and monitor compliance with the recordkeeping and reporting requirements set forth in subchapter II of chapter 53 of title 31, United States Code and the implementing regulations issued by the Department of the Treasury at 31 CFR Chapter X. The compliance program must be written, approved by the national bank's or savings association's board of directors, and reflected in the minutes of the national bank or savings association.",
+     "text"
+    ],
+    [
+     "(2) Customer identification program. Each national bank and each savings association is subject to the requirements of 31 U.S.C. 5318(l) and the implementing regulations jointly promulgated by the OCC and the Department of the Treasury at 31 CFR 1020.220, which require a customer identification program to be implemented as part of the BSA compliance program required under this section.",
+     "text"
+    ],
+    [
+     "(d) Contents of compliance program. The compliance program shall, at a minimum:",
+     "text"
+    ],
+    [
+     "(1) Provide for a system of internal controls to assure ongoing compliance;",
+     "text"
+    ],
+    [
+     "(2) Provide for independent testing for compliance to be conducted by national bank or savings association personnel or by an outside party;",
+     "text"
+    ],
+    [
+     "(3) Designate an individual or individuals responsible for coordinating and monitoring day-to-day compliance; and",
+     "text"
+    ],
+    [
+     "(4) Provide training for appropriate personnel.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-12cfr21.21/2017-01-01.xml"
+  }
+ ]
+}

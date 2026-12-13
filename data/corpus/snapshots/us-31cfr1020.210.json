@@ -1,0 +1,241 @@
+{
+ "key": "us-31cfr1020.210",
+ "authority": "FINCEN",
+ "jurisdiction": "US",
+ "category": "aml_cft",
+ "category_source": "curator",
+ "applicable_entities": [
+  "banks"
+ ],
+ "verification_status": "verified_official_source",
+ "snapshot_created_at": "2026-12-13T17:51:02.364306+00:00",
+ "citation": "31 CFR 1020.210",
+ "title": "Anti-money laundering program requirements for banks",
+ "document_url": "https://www.ecfr.gov/current/title-31/section-1020.210",
+ "publication_date": "2020-09-15",
+ "effective_date": "2020-11-16",
+ "last_updated_date": "2020-11-16",
+ "ingestion_method": "official_api",
+ "source_system": "eCFR Versioner API",
+ "date_semantics": "publication_date = earliest Federal Register date in the eCFR source note; effective_date = date the current eCFR version took effect.",
+ "versions": [
+  {
+   "version_label": "eCFR version effective 2016-12-23",
+   "version_date": "2016-12-23",
+   "amendment_date": "2016-12-23",
+   "heading": "§ 1020.210 Anti-money laundering program requirements for financial institutions regulated only by a Federal functional regulator, including banks, savings associations, and credit unions.",
+   "source_url": "https://www.ecfr.gov/on/2016-12-23/title-31/section-1020.210",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2016-12-23/title-31.xml?part=1020&section=1020.210",
+   "retrieved_at": "2026-12-13T17:50:54.090588+00:00",
+   "checksum": "a180b27215b334a5adb2e0fd13583680fc2a2075dd5502cd963b1930d47e29ca",
+   "source_note": "[81 FR 29457, May 11, 2016]",
+   "paragraphs": [
+    [
+     "A financial institution regulated by a Federal functional regulator that is not subject to the regulations of a self-regulatory organization shall be deemed to satisfy the requirements of 31 U.S.C. 5318(h)(1) if the financial institution implements and maintains an anti-money laundering program that:",
+     "text"
+    ],
+    [
+     "(a) Complies with the requirements of §§ 1010.610 and 1010.620 of this chapter;",
+     "text"
+    ],
+    [
+     "(b) Includes, at a minimum:",
+     "text"
+    ],
+    [
+     "(1) A system of internal controls to assure ongoing compliance;",
+     "text"
+    ],
+    [
+     "(2) Independent testing for compliance to be conducted by bank personnel or by an outside party;",
+     "text"
+    ],
+    [
+     "(3) Designation of an individual or individuals responsible for coordinating and monitoring day-to-day compliance;",
+     "text"
+    ],
+    [
+     "(4) Training for appropriate personnel; and",
+     "text"
+    ],
+    [
+     "(5) Appropriate risk-based procedures for conducting ongoing customer due diligence, to include, but not be limited to:",
+     "text"
+    ],
+    [
+     "(i) Understanding the nature and purpose of customer relationships for the purpose of developing a customer risk profile; and",
+     "text"
+    ],
+    [
+     "(ii) Conducting ongoing monitoring to identify and report suspicious transactions and, on a risk basis, to maintain and update customer information. For purposes of this paragraph (b)(5)(ii), customer information shall include information regarding the beneficial owners of legal entity customers (as defined in § 1010.230 of this chapter); and",
+     "text"
+    ],
+    [
+     "(c) Complies with the regulation of its Federal functional regulator governing such programs.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-31cfr1020.210/2016-12-23.xml"
+  },
+  {
+   "version_label": "eCFR version effective 2020-09-15",
+   "version_date": "2020-09-15",
+   "amendment_date": "2020-09-15",
+   "heading": "§ 1020.210 Anti-money laundering program requirements for financial institutions regulated only by a Federal functional regulator, including banks, savings associations, and credit unions.",
+   "source_url": "https://www.ecfr.gov/on/2020-09-15/title-31/section-1020.210",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2020-09-15/title-31.xml?part=1020&section=1020.210",
+   "retrieved_at": "2026-12-13T17:50:57.368152+00:00",
+   "checksum": "049b327575fa60e52d311613d8c186eb0bc86fa2c334341c6ef693103260b5e0",
+   "source_note": "[81 FR 29457, May 11, 2016]",
+   "paragraphs": [
+    [
+     "A financial institution regulated by a Federal functional regulator that is not subject to the regulations of a self-regulatory organization shall be deemed to satisfy the requirements of 31 U.S.C. 5318(h)(1) if the financial institution implements and maintains an anti-money laundering program that:",
+     "text"
+    ],
+    [
+     "(a) Complies with the requirements of §§ 1010.610 and 1010.620 of this chapter;",
+     "text"
+    ],
+    [
+     "(b) Includes, at a minimum:",
+     "text"
+    ],
+    [
+     "(1) A system of internal controls to assure ongoing compliance;",
+     "text"
+    ],
+    [
+     "(2) Independent testing for compliance to be conducted by bank personnel or by an outside party;",
+     "text"
+    ],
+    [
+     "(3) Designation of an individual or individuals responsible for coordinating and monitoring day-to-day compliance;",
+     "text"
+    ],
+    [
+     "(4) Training for appropriate personnel; and",
+     "text"
+    ],
+    [
+     "(5) Appropriate risk-based procedures for conducting ongoing customer due diligence, to include, but not be limited to:",
+     "text"
+    ],
+    [
+     "(i) Understanding the nature and purpose of customer relationships for the purpose of developing a customer risk profile; and",
+     "text"
+    ],
+    [
+     "(ii) Conducting ongoing monitoring to identify and report suspicious transactions and, on a risk basis, to maintain and update customer information. For purposes of this paragraph (b)(5)(ii), customer information shall include information regarding the beneficial owners of legal entity customers (as defined in § 1010.230 of this chapter); and",
+     "text"
+    ],
+    [
+     "(c) Complies with the regulation of its Federal functional regulator governing such programs.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-31cfr1020.210/2020-09-15.xml"
+  },
+  {
+   "version_label": "eCFR version effective 2020-11-16",
+   "version_date": "2020-11-16",
+   "amendment_date": "2020-11-16",
+   "heading": "§ 1020.210 Anti-money laundering program requirements for banks.",
+   "source_url": "https://www.ecfr.gov/on/2020-11-16/title-31/section-1020.210",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2020-11-16/title-31.xml?part=1020&section=1020.210",
+   "retrieved_at": "2026-12-13T17:51:02.363429+00:00",
+   "checksum": "4b005b219cc0c5c40d0603ab009dce2db81552a9bdd2632a6e2670dd537a514b",
+   "source_note": "[85 FR 57137, Sept. 15, 2020]",
+   "paragraphs": [
+    [
+     "(a) Anti-money laundering program requirements for banks regulated by a Federal functional regulator, including banks, savings associations, and credit unions. A bank regulated by a Federal functional regulator shall be deemed to satisfy the requirements of 31 U.S.C. 5318(h)(1) if it implements and maintains an anti-money laundering program that:",
+     "text"
+    ],
+    [
+     "(1) Complies with the requirements of §§ 1010.610 and 1010.620 of this chapter;",
+     "text"
+    ],
+    [
+     "(2) Includes, at a minimum:",
+     "text"
+    ],
+    [
+     "(i) A system of internal controls to assure ongoing compliance;",
+     "text"
+    ],
+    [
+     "(ii) Independent testing for compliance to be conducted by bank personnel or by an outside party;",
+     "text"
+    ],
+    [
+     "(iii) Designation of an individual or individuals responsible for coordinating and monitoring day-to-day compliance;",
+     "text"
+    ],
+    [
+     "(iv) Training for appropriate personnel; and",
+     "text"
+    ],
+    [
+     "(v) Appropriate risk-based procedures for conducting ongoing customer due diligence, to include, but not be limited to:",
+     "text"
+    ],
+    [
+     "(A) Understanding the nature and purpose of customer relationships for the purpose of developing a customer risk profile; and",
+     "text"
+    ],
+    [
+     "(B) Conducting ongoing monitoring to identify and report suspicious transactions and, on a risk basis, to maintain and update customer information. For purposes of this paragraph, customer information shall include information regarding the beneficial owners of legal entity customers (as defined in § 1010.230 of this chapter); and",
+     "text"
+    ],
+    [
+     "(3) Complies with the regulation of its Federal functional regulator governing such programs.",
+     "text"
+    ],
+    [
+     "(b) Anti-money laundering program requirements for banks lacking a Federal functional regulator including, but not limited to, private banks, non-federally insured credit unions, and certain trust companies. A bank lacking a Federal functional regulator shall be deemed to satisfy the requirements of 31 U.S.C. 5318(h)(1) if the bank establishes and maintains a written anti-money laundering program that:",
+     "text"
+    ],
+    [
+     "(1) Complies with the requirements of §§ 1010.610 and 1010.620 of this chapter; and",
+     "text"
+    ],
+    [
+     "(2) Includes, at a minimum:",
+     "text"
+    ],
+    [
+     "(i) A system of internal controls to assure ongoing compliance with the Bank Secrecy Act and the regulations set forth in 31 CFR Chapter X;",
+     "text"
+    ],
+    [
+     "(ii) Independent testing for compliance to be conducted by bank personnel or by an outside party;",
+     "text"
+    ],
+    [
+     "(iii) Designation of an individual or individuals responsible for coordinating and monitoring day-to-day compliance;",
+     "text"
+    ],
+    [
+     "(iv) Training for appropriate personnel; and",
+     "text"
+    ],
+    [
+     "(v) Appropriate risk-based procedures for conducting ongoing customer due diligence, to include, but not be limited to:",
+     "text"
+    ],
+    [
+     "(A) Understanding the nature and purpose of customer relationships for the purpose of developing a customer risk profile; and",
+     "text"
+    ],
+    [
+     "(B) Conducting ongoing monitoring to identify and report suspicious transactions and, on a risk basis, to maintain and update customer information. For purposes of this paragraph, customer information shall include information regarding the beneficial owners of legal entity customers (as defined in § 1010.230); and",
+     "text"
+    ],
+    [
+     "(3) Is approved by the board of directors or, if the bank does not have a board of directors, an equivalent governing body within the bank. The bank shall make a copy of its anti-money laundering program available to the Financial Crimes Enforcement Network or its designee upon request.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-31cfr1020.210/2020-11-16.xml"
+  }
+ ]
+}

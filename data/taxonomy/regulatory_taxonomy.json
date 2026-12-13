@@ -1,0 +1,866 @@
+{
+  "version": "1.0.0",
+  "description": "FinReg AI regulatory taxonomy. Topics, indicative keywords and control elements used for transparent classification and element-level gap detection. Keyword lists are project conventions authored for this platform, not regulatory text.",
+  "topics": [
+    {
+      "code": "kyc_cdd",
+      "label": "KYC & Customer Due Diligence",
+      "criticality": 5,
+      "description": "Customer identification, verification of identity, customer due diligence, beneficial ownership, customer risk categorisation and periodic updating of customer information.",
+      "keywords": [
+        "know your customer",
+        "kyc",
+        "customer identification",
+        "customer due diligence",
+        "cdd",
+        "beneficial owner",
+        "beneficial ownership",
+        "identity verification",
+        "verify the identity",
+        "officially valid document",
+        "video-based customer identification",
+        "v-cip",
+        "enhanced due diligence",
+        "periodic updation",
+        "customer identification program",
+        "legal entity customer",
+        "re-kyc",
+        "politically exposed"
+      ],
+      "elements": [
+        {
+          "code": "customer_identification",
+          "label": "Customer identification procedure",
+          "patterns": [
+            "customer identification",
+            "identify the customer",
+            "identifying information",
+            "obtain.{0,40}(name|date of birth|address)",
+            "officially valid document",
+            "ovd"
+          ]
+        },
+        {
+          "code": "identity_verification",
+          "label": "Identity verification procedure",
+          "patterns": [
+            "verif(y|ication) (of )?(the )?identity",
+            "verify the identity",
+            "documentary",
+            "non-documentary",
+            "video-based",
+            "v-cip",
+            "authenticat"
+          ]
+        },
+        {
+          "code": "beneficial_ownership",
+          "label": "Beneficial ownership identification",
+          "patterns": [
+            "beneficial own"
+          ]
+        },
+        {
+          "code": "risk_categorisation",
+          "label": "Customer risk categorisation",
+          "patterns": [
+            "risk categori[sz]",
+            "risk profile",
+            "risk rating",
+            "high risk customer",
+            "risk-based approach",
+            "risk based approach",
+            "low risk",
+            "medium risk"
+          ]
+        },
+        {
+          "code": "enhanced_due_diligence",
+          "label": "Enhanced due diligence for higher-risk customers",
+          "patterns": [
+            "enhanced due diligence",
+            "\\bedd\\b",
+            "politically exposed",
+            "\\bpep",
+            "higher risk"
+          ]
+        },
+        {
+          "code": "periodic_review",
+          "label": "Periodic review / updation of customer information",
+          "patterns": [
+            "periodic(al)? (updation|update|review)",
+            "re-kyc",
+            "update.{0,30}customer information",
+            "once every (two|eight|ten) years",
+            "refresh",
+            "periodic(ally)? review"
+          ]
+        },
+        {
+          "code": "ongoing_monitoring",
+          "label": "Ongoing monitoring of customer relationship",
+          "patterns": [
+            "ongoing (due diligence|monitoring)",
+            "monitor.{0,30}transactions",
+            "continuous monitoring",
+            "ongoing basis"
+          ]
+        },
+        {
+          "code": "record_retention",
+          "label": "Retention of identification records",
+          "patterns": [
+            "retain",
+            "retention",
+            "preserv",
+            "record ?keeping",
+            "maintain records",
+            "five years",
+            "5 years"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "aml_cft",
+      "label": "Anti-Money Laundering / CFT",
+      "criticality": 5,
+      "description": "Anti-money laundering and counter terrorist financing programmes, suspicious transaction and activity reporting, currency transaction reporting, internal controls, training and independent testing.",
+      "keywords": [
+        "money laundering",
+        "anti-money laundering",
+        "aml",
+        "terrorist financing",
+        "suspicious activity",
+        "suspicious transaction",
+        "sar",
+        "str",
+        "currency transaction report",
+        "ctr",
+        "bank secrecy act",
+        "bsa",
+        "pmla",
+        "prevention of money laundering",
+        "financial intelligence unit",
+        "fiu-ind",
+        "cash transaction report",
+        "special measure",
+        "primary money laundering concern"
+      ],
+      "elements": [
+        {
+          "code": "aml_program",
+          "label": "Written AML/CFT programme approved by board/senior management",
+          "patterns": [
+            "(anti-money laundering|aml|bsa|compliance) program",
+            "approved by (the )?board",
+            "board-approved",
+            "written (policy|program)"
+          ]
+        },
+        {
+          "code": "internal_controls",
+          "label": "System of internal controls",
+          "patterns": [
+            "internal control"
+          ]
+        },
+        {
+          "code": "independent_testing",
+          "label": "Independent testing / audit of the programme",
+          "patterns": [
+            "independent (test|audit|review)",
+            "internal audit",
+            "concurrent audit"
+          ]
+        },
+        {
+          "code": "designated_officer",
+          "label": "Designated compliance officer / principal officer",
+          "patterns": [
+            "designated (director|officer|individual)",
+            "principal officer",
+            "compliance officer",
+            "bsa officer",
+            "mlro",
+            "designation of an? individual",
+            "responsible for coordinating and monitoring"
+          ]
+        },
+        {
+          "code": "training",
+          "label": "Training of personnel",
+          "patterns": [
+            "training",
+            "train"
+          ]
+        },
+        {
+          "code": "suspicious_reporting",
+          "label": "Suspicious activity / transaction reporting",
+          "patterns": [
+            "suspicious (activity|transaction)",
+            "\\bsar\\b",
+            "\\bstr\\b",
+            "report.{0,40}(fiu|fincen)"
+          ]
+        },
+        {
+          "code": "transaction_monitoring",
+          "label": "Transaction monitoring",
+          "patterns": [
+            "transaction monitoring",
+            "monitor.{0,30}transaction",
+            "alert",
+            "unusual (pattern|transaction)"
+          ]
+        },
+        {
+          "code": "threshold_reporting",
+          "label": "Threshold / cash transaction reporting",
+          "patterns": [
+            "currency transaction",
+            "cash transaction",
+            "\\bctr\\b",
+            "in excess of \\$?10,000",
+            "more than \\$10,000",
+            "ten lakh",
+            "10 lakh"
+          ]
+        },
+        {
+          "code": "record_retention",
+          "label": "Record retention",
+          "patterns": [
+            "retain",
+            "retention",
+            "preserv",
+            "five years",
+            "5 years",
+            "maintain records"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sanctions",
+      "label": "Sanctions Screening",
+      "criticality": 5,
+      "description": "Screening of customers and transactions against sanctions and designated persons lists.",
+      "keywords": [
+        "sanction",
+        "ofac",
+        "designated person",
+        "unapa",
+        "uapa",
+        "un security council",
+        "specially designated",
+        "screening against",
+        "watch list",
+        "asset freeze"
+      ],
+      "elements": [
+        {
+          "code": "list_screening",
+          "label": "Screening against sanctions lists",
+          "patterns": [
+            "screen",
+            "sanction",
+            "designated (person|individual)",
+            "watch ?list"
+          ]
+        },
+        {
+          "code": "freeze_reporting",
+          "label": "Freezing and reporting of matches",
+          "patterns": [
+            "freez",
+            "block",
+            "report.{0,40}match"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "payments",
+      "label": "Payment Systems",
+      "criticality": 4,
+      "description": "Payment systems, payment aggregators, prepaid instruments, UPI, card and electronic fund transfers and related operational requirements.",
+      "keywords": [
+        "payment system",
+        "payment aggregator",
+        "prepaid payment instrument",
+        "ppi",
+        "upi",
+        "unified payments interface",
+        "electronic fund transfer",
+        "neft",
+        "rtgs",
+        "card transaction",
+        "settlement",
+        "wire transfer",
+        "remittance",
+        "regulation e",
+        "transmittal of funds"
+      ],
+      "elements": [
+        {
+          "code": "authorisation",
+          "label": "Authorisation / licensing of payment operations",
+          "patterns": [
+            "authori[sz]ation",
+            "licen[cs]e",
+            "registration"
+          ]
+        },
+        {
+          "code": "settlement_controls",
+          "label": "Settlement and escrow controls",
+          "patterns": [
+            "settlement",
+            "escrow",
+            "nodal account"
+          ]
+        },
+        {
+          "code": "dispute_resolution",
+          "label": "Dispute resolution / error resolution",
+          "patterns": [
+            "dispute",
+            "error resolution",
+            "grievance",
+            "chargeback"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "digital_lending",
+      "label": "Digital Lending",
+      "criticality": 4,
+      "description": "Lending through digital channels, lending service providers, key fact statements, cooling-off periods, fees and data handling by digital lending apps.",
+      "keywords": [
+        "digital lending",
+        "lending service provider",
+        "lsp",
+        "digital lending app",
+        "dla",
+        "key fact statement",
+        "kfs",
+        "cooling-off",
+        "loan disbursement",
+        "first loss default guarantee",
+        "annual percentage rate",
+        "apr",
+        "default loss guarantee",
+        "loan servicing"
+      ],
+      "elements": [
+        {
+          "code": "kfs_disclosure",
+          "label": "Key fact statement / APR disclosure",
+          "patterns": [
+            "key fact statement",
+            "\\bkfs\\b",
+            "annual percentage rate",
+            "\\bapr\\b",
+            "disclos"
+          ]
+        },
+        {
+          "code": "lsp_oversight",
+          "label": "Oversight of lending service providers",
+          "patterns": [
+            "lending service provider",
+            "\\blsp",
+            "due diligence.{0,40}(partner|provider)"
+          ]
+        },
+        {
+          "code": "cooling_off",
+          "label": "Cooling-off / look-up period",
+          "patterns": [
+            "cooling[- ]off",
+            "look[- ]up period"
+          ]
+        },
+        {
+          "code": "borrower_data_consent",
+          "label": "Borrower data consent and minimisation",
+          "patterns": [
+            "consent",
+            "need-based",
+            "data minimi[sz]"
+          ]
+        },
+        {
+          "code": "grievance_officer",
+          "label": "Grievance redressal officer",
+          "patterns": [
+            "grievance",
+            "nodal grievance"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "cybersecurity",
+      "label": "Cybersecurity & IT Risk",
+      "criticality": 5,
+      "description": "Information security programmes, IT governance, cyber incident response and reporting, access control, vulnerability management and resilience.",
+      "keywords": [
+        "cyber",
+        "cybersecurity",
+        "information security",
+        "incident response",
+        "unauthorized access",
+        "unauthorised access",
+        "it governance",
+        "information technology",
+        "vulnerability",
+        "penetration test",
+        "access control",
+        "encryption",
+        "security operations",
+        "business continuity",
+        "disaster recovery",
+        "safeguards",
+        "malware"
+      ],
+      "elements": [
+        {
+          "code": "security_program",
+          "label": "Written information security programme / policy",
+          "patterns": [
+            "information security (program|policy|programme)",
+            "cyber ?security policy",
+            "written (policies and procedures|policy)",
+            "administrative, technical, and physical safeguards"
+          ]
+        },
+        {
+          "code": "incident_response",
+          "label": "Incident response programme",
+          "patterns": [
+            "incident response",
+            "response program",
+            "detect, respond",
+            "incident management"
+          ]
+        },
+        {
+          "code": "incident_notification",
+          "label": "Incident / breach notification within deadline",
+          "patterns": [
+            "notif(y|ication)",
+            "within \\d+ (hours|days)",
+            "as soon as practicable",
+            "report.{0,30}incident"
+          ]
+        },
+        {
+          "code": "access_control",
+          "label": "Access control",
+          "patterns": [
+            "access control",
+            "least privilege",
+            "privileged access",
+            "multi-factor",
+            "authentication"
+          ]
+        },
+        {
+          "code": "vulnerability_management",
+          "label": "Vulnerability assessment / penetration testing",
+          "patterns": [
+            "vulnerability",
+            "penetration test",
+            "\\bva/?pt\\b",
+            "patch"
+          ]
+        },
+        {
+          "code": "service_provider_oversight",
+          "label": "Oversight of service providers' security",
+          "patterns": [
+            "service provider",
+            "third[- ]party",
+            "vendor"
+          ]
+        },
+        {
+          "code": "bcp_dr",
+          "label": "Business continuity / disaster recovery",
+          "patterns": [
+            "business continuity",
+            "disaster recovery",
+            "\\bbcp\\b",
+            "resilien"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "data_privacy",
+      "label": "Data Protection & Privacy",
+      "criticality": 4,
+      "description": "Protection of customer information, privacy notices, consent, data retention and disposal, and customer notification.",
+      "keywords": [
+        "privacy",
+        "personal data",
+        "customer information",
+        "consumer information",
+        "data protection",
+        "nonpublic personal information",
+        "privacy notice",
+        "consent",
+        "disposal",
+        "dpdp",
+        "data localisation",
+        "storage of payment system data",
+        "opt out"
+      ],
+      "elements": [
+        {
+          "code": "privacy_notice",
+          "label": "Privacy notice to customers",
+          "patterns": [
+            "privacy notice",
+            "initial notice",
+            "annual notice",
+            "notice to customers"
+          ]
+        },
+        {
+          "code": "consent_optout",
+          "label": "Consent / opt-out mechanism",
+          "patterns": [
+            "consent",
+            "opt[- ]out"
+          ]
+        },
+        {
+          "code": "disposal",
+          "label": "Secure disposal of information",
+          "patterns": [
+            "dispos",
+            "destr(oy|uction)",
+            "shred"
+          ]
+        },
+        {
+          "code": "customer_notification",
+          "label": "Customer notification of unauthorised access",
+          "patterns": [
+            "notice to (affected )?(individuals|customers)",
+            "notify.{0,40}(customer|individual)",
+            "customer notice"
+          ]
+        },
+        {
+          "code": "data_retention",
+          "label": "Data retention limits",
+          "patterns": [
+            "retention",
+            "retain",
+            "storage"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "financial_reporting",
+      "label": "Financial Reporting & Returns",
+      "criticality": 3,
+      "description": "Regulatory returns, financial statements, disclosures and reporting to supervisors.",
+      "keywords": [
+        "financial statement",
+        "regulatory return",
+        "disclosure",
+        "call report",
+        "annual report",
+        "reporting requirement",
+        "submit to the reserve bank",
+        "form 10-k",
+        "audited",
+        "auditor"
+      ],
+      "elements": [
+        {
+          "code": "periodic_returns",
+          "label": "Periodic regulatory returns",
+          "patterns": [
+            "return",
+            "report.{0,30}(quarterly|annually|monthly)",
+            "submit"
+          ]
+        },
+        {
+          "code": "audit_of_statements",
+          "label": "Audit of financial statements",
+          "patterns": [
+            "audit"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "risk_management",
+      "label": "Risk Management & Governance",
+      "criticality": 4,
+      "description": "Board oversight, risk management frameworks, risk appetite, compliance function and internal audit.",
+      "keywords": [
+        "risk management",
+        "board of directors",
+        "senior management",
+        "risk appetite",
+        "compliance function",
+        "governance",
+        "chief compliance officer",
+        "chief risk officer",
+        "internal audit",
+        "three lines",
+        "oversight"
+      ],
+      "elements": [
+        {
+          "code": "board_oversight",
+          "label": "Board / senior management oversight",
+          "patterns": [
+            "board",
+            "senior management"
+          ]
+        },
+        {
+          "code": "risk_framework",
+          "label": "Documented risk management framework",
+          "patterns": [
+            "risk management (framework|policy)",
+            "risk appetite"
+          ]
+        },
+        {
+          "code": "compliance_function",
+          "label": "Independent compliance function",
+          "patterns": [
+            "compliance (function|officer)",
+            "chief compliance"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "fraud",
+      "label": "Fraud Prevention",
+      "criticality": 4,
+      "description": "Fraud risk management, early warning signals, red-flagged accounts and fraud reporting.",
+      "keywords": [
+        "fraud",
+        "early warning signal",
+        "red flag",
+        "red-flagged account",
+        "identity theft",
+        "mule account",
+        "unauthorised electronic",
+        "unauthorized electronic fund transfer"
+      ],
+      "elements": [
+        {
+          "code": "fraud_policy",
+          "label": "Fraud risk management policy",
+          "patterns": [
+            "fraud risk (management|policy)",
+            "fraud (prevention|policy)"
+          ]
+        },
+        {
+          "code": "early_warning",
+          "label": "Early warning signals / red flags",
+          "patterns": [
+            "early warning",
+            "red flag"
+          ]
+        },
+        {
+          "code": "fraud_reporting",
+          "label": "Fraud reporting to regulator",
+          "patterns": [
+            "report.{0,40}fraud",
+            "fraud.{0,40}report"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "outsourcing_third_party",
+      "label": "Outsourcing & Third-Party Risk",
+      "criticality": 4,
+      "description": "Outsourcing of financial and IT services, vendor due diligence, contracts, right to audit, concentration and exit planning.",
+      "keywords": [
+        "outsourcing",
+        "third party",
+        "third-party",
+        "service provider",
+        "vendor",
+        "material outsourcing",
+        "right to audit",
+        "exit strategy",
+        "sub-contract",
+        "cloud computing"
+      ],
+      "elements": [
+        {
+          "code": "vendor_due_diligence",
+          "label": "Due diligence on service providers",
+          "patterns": [
+            "due diligence",
+            "assess.{0,40}(provider|vendor)"
+          ]
+        },
+        {
+          "code": "contract_terms",
+          "label": "Contractual safeguards (audit rights, confidentiality)",
+          "patterns": [
+            "contract",
+            "agreement",
+            "right to audit",
+            "access.{0,30}(records|audit)"
+          ]
+        },
+        {
+          "code": "ongoing_vendor_monitoring",
+          "label": "Ongoing monitoring of providers",
+          "patterns": [
+            "monitor",
+            "periodic review",
+            "oversee",
+            "oversight"
+          ]
+        },
+        {
+          "code": "exit_plan",
+          "label": "Exit / termination plan",
+          "patterns": [
+            "exit (strategy|plan)",
+            "terminat",
+            "business continuity"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "consumer_protection",
+      "label": "Consumer Protection & Fair Treatment",
+      "criticality": 3,
+      "description": "Fair treatment of customers, disclosures, complaints and grievance redress, unfair or deceptive practices.",
+      "keywords": [
+        "consumer",
+        "grievance",
+        "complaint",
+        "unfair",
+        "deceptive",
+        "abusive",
+        "udaap",
+        "fair practices",
+        "customer service",
+        "ombudsman",
+        "disclosure to customers"
+      ],
+      "elements": [
+        {
+          "code": "complaints_handling",
+          "label": "Complaints / grievance redressal",
+          "patterns": [
+            "complaint",
+            "grievance",
+            "ombudsman"
+          ]
+        },
+        {
+          "code": "fair_disclosure",
+          "label": "Clear and fair disclosures",
+          "patterns": [
+            "disclos",
+            "transparen",
+            "clear and conspicuous"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "securities_compliance",
+      "label": "Securities Compliance",
+      "criticality": 4,
+      "description": "Broker-dealer, investment adviser and market conduct requirements, books and records, supervision.",
+      "keywords": [
+        "broker",
+        "dealer",
+        "investment adviser",
+        "investment company",
+        "securities",
+        "transfer agent",
+        "stock exchange",
+        "intermediar",
+        "portfolio manager",
+        "mutual fund",
+        "insider trading",
+        "market abuse"
+      ],
+      "elements": [
+        {
+          "code": "supervision",
+          "label": "Supervisory procedures",
+          "patterns": [
+            "supervis"
+          ]
+        },
+        {
+          "code": "books_records",
+          "label": "Books and records",
+          "patterns": [
+            "books and records",
+            "record",
+            "preserve"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "record_keeping",
+      "label": "Record Keeping",
+      "criticality": 3,
+      "description": "Creation, retention, preservation and production of records.",
+      "keywords": [
+        "record",
+        "retain",
+        "retention",
+        "preserve",
+        "recordkeeping",
+        "record keeping",
+        "maintain records",
+        "five years"
+      ],
+      "elements": [
+        {
+          "code": "retention_period",
+          "label": "Defined retention period",
+          "patterns": [
+            "\\b(five|5|ten|10|eight|8) years",
+            "retention period"
+          ]
+        },
+        {
+          "code": "retrievability",
+          "label": "Records retrievable on request",
+          "patterns": [
+            "retriev",
+            "available (to|upon)",
+            "produce",
+            "on request"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "task": "copilot",
+ "n_answerable": 32,
+ "n_unanswerable": 5,
+ "modes": {
+  "extractive": 31,
+  "insufficient_evidence": 1
+ },
+ "metrics": {
+  "citation_validity": 1.0,
+  "expected_regulation_cited": 0.9688,
+  "mean_groundedness": 0.9688,
+  "false_insufficient_rate": 0.0312,
+  "unanswerable_flagged_rate": 1.0
+ },
+ "caveat": "Developer-annotated questions; 'expected_regulation_cited' checks the regulation, not answer correctness."
+}

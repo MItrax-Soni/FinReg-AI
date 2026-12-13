@@ -1,0 +1,41 @@
+{
+ "key": "us-31cfr1010.311",
+ "authority": "FINCEN",
+ "jurisdiction": "US",
+ "category": "aml_cft",
+ "category_source": "curator",
+ "applicable_entities": [
+  "financial institutions"
+ ],
+ "verification_status": "verified_official_source",
+ "snapshot_created_at": "2026-12-13T17:51:09.090278+00:00",
+ "citation": "31 CFR 1010.311",
+ "title": "Filing obligations for reports of transactions in currency",
+ "document_url": "https://www.ecfr.gov/current/title-31/section-1010.311",
+ "publication_date": null,
+ "effective_date": "2016-12-23",
+ "last_updated_date": "2016-12-23",
+ "ingestion_method": "official_api",
+ "source_system": "eCFR Versioner API",
+ "date_semantics": "publication_date = earliest Federal Register date in the eCFR source note; effective_date = date the current eCFR version took effect.",
+ "versions": [
+  {
+   "version_label": "eCFR version effective 2016-12-23",
+   "version_date": "2016-12-23",
+   "amendment_date": "2016-12-23",
+   "heading": "§ 1010.311 Filing obligations for reports of transactions in currency.",
+   "source_url": "https://www.ecfr.gov/on/2016-12-23/title-31/section-1010.311",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2016-12-23/title-31.xml?part=1010&section=1010.311",
+   "retrieved_at": "2026-12-13T17:51:09.089561+00:00",
+   "checksum": "8b12ec2269f333f35cc65c921961fa13cccbe113dba92052b1792777202c6acf",
+   "source_note": "",
+   "paragraphs": [
+    [
+     "Each financial institution other than a casino shall file a report of each deposit, withdrawal, exchange of currency or other payment or transfer, by, through, or to such financial institution which involves a transaction in currency of more than $10,000, except as otherwise provided in this section. In the case of the U.S. Postal Service, the obligation contained in the preceding sentence shall not apply to payments or transfers made solely in connection with the purchase of postage or philatelic products.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-31cfr1010.311/2016-12-23.xml"
+  }
+ ]
+}

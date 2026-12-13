@@ -1,0 +1,41 @@
+{
+ "key": "us-12cfr304.23",
+ "authority": "FDIC",
+ "jurisdiction": "US",
+ "category": "cybersecurity",
+ "category_source": "curator",
+ "applicable_entities": [
+  "FDIC-supervised banks"
+ ],
+ "verification_status": "verified_official_source",
+ "snapshot_created_at": "2026-12-13T17:52:11.320779+00:00",
+ "citation": "12 CFR 304.23",
+ "title": "Notification",
+ "document_url": "https://www.ecfr.gov/current/title-12/section-304.23",
+ "publication_date": null,
+ "effective_date": "2022-04-01",
+ "last_updated_date": "2022-04-01",
+ "ingestion_method": "official_api",
+ "source_system": "eCFR Versioner API",
+ "date_semantics": "publication_date = earliest Federal Register date in the eCFR source note; effective_date = date the current eCFR version took effect.",
+ "versions": [
+  {
+   "version_label": "eCFR version effective 2022-04-01",
+   "version_date": "2022-04-01",
+   "amendment_date": "2022-04-01",
+   "heading": "§ 304.23 Notification.",
+   "source_url": "https://www.ecfr.gov/on/2022-04-01/title-12/section-304.23",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2022-04-01/title-12.xml?part=304&section=304.23",
+   "retrieved_at": "2026-12-13T17:52:11.319626+00:00",
+   "checksum": "4383d3c3c5a9afdaa26316287eb2defe942164967e62e6f76572736c0ef2b47e",
+   "source_note": "",
+   "paragraphs": [
+    [
+     "A banking organization must notify the appropriate FDIC supervisory office, or an FDIC-designated point of contact, about a notification incident through email, telephone, or other similar methods that the FDIC may prescribe. The FDIC must receive this notification from the banking organization as soon as possible and no later than 36 hours after the banking organization determines that a notification incident has occurred.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-12cfr304.23/2022-04-01.xml"
+  }
+ ]
+}

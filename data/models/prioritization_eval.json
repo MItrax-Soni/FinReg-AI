@@ -1,0 +1,142 @@
+{
+ "task": "finding_prioritisation",
+ "data_provenance": "synthetic",
+ "n_samples": 4000,
+ "positive_rate": 0.2955,
+ "cv_folds": 5,
+ "generating_process": {
+  "logit": "-4.0 + 0.9*status_severity + 0.35*missing_elements + 0.45*(topic_criticality-3) - 1.2*match_strength + 0.012*days_open + 0.6*recent_regulatory_change + 0.3*prior_same_element_findings - 1.5*control_effectiveness + 0.8*overdue + 0.25*status_severity*missing_elements + N(0, 0.6)",
+  "label": "escalated_to_material_issue = Bernoulli(sigmoid(logit))"
+ },
+ "results": {
+  "logistic_regression": {
+   "roc_auc": {
+    "mean": 0.8651,
+    "std": 0.0267
+   },
+   "avg_precision": {
+    "mean": 0.7401,
+    "std": 0.0489
+   },
+   "f1@0.5": {
+    "mean": 0.6578,
+    "std": 0.0461
+   },
+   "brier": {
+    "mean": 0.1311,
+    "std": 0.0128
+   }
+  },
+  "random_forest": {
+   "roc_auc": {
+    "mean": 0.8565,
+    "std": 0.0273
+   },
+   "avg_precision": {
+    "mean": 0.7169,
+    "std": 0.0525
+   },
+   "f1@0.5": {
+    "mean": 0.6245,
+    "std": 0.0448
+   },
+   "brier": {
+    "mean": 0.1366,
+    "std": 0.0114
+   }
+  },
+  "gradient_boosting": {
+   "roc_auc": {
+    "mean": 0.8579,
+    "std": 0.0248
+   },
+   "avg_precision": {
+    "mean": 0.7233,
+    "std": 0.0429
+   },
+   "f1@0.5": {
+    "mean": 0.6359,
+    "std": 0.037
+   },
+   "brier": {
+    "mean": 0.1351,
+    "std": 0.012
+   }
+  },
+  "xgboost": {
+   "roc_auc": {
+    "mean": 0.8553,
+    "std": 0.0232
+   },
+   "avg_precision": {
+    "mean": 0.7255,
+    "std": 0.0368
+   },
+   "f1@0.5": {
+    "mean": 0.6408,
+    "std": 0.0359
+   },
+   "brier": {
+    "mean": 0.1363,
+    "std": 0.0114
+   }
+  },
+  "rule_based_baseline": {
+   "roc_auc": {
+    "mean": 0.8006,
+    "std": 0.0
+   },
+   "note": "Rule-based L\u00d7I proxy evaluated on the full synthetic set (no training)."
+  }
+ },
+ "selected_model": "logistic_regression",
+ "feature_importance": [
+  {
+   "feature": "missing_elements",
+   "importance": 0.075,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "status_severity",
+   "importance": 0.0627,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "days_open",
+   "importance": 0.0363,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "topic_criticality",
+   "importance": 0.0203,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "recent_regulatory_change",
+   "importance": 0.01,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "control_effectiveness",
+   "importance": 0.0091,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "overdue",
+   "importance": 0.006,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "match_strength",
+   "importance": 0.0049,
+   "method": "permutation (ROC AUC drop)"
+  },
+  {
+   "feature": "prior_same_element_findings",
+   "importance": 0.0044,
+   "method": "permutation (ROC AUC drop)"
+  }
+ ],
+ "trained_at": "2026-12-13T18:57:04.225455+00:00",
+ "caveat": "Trained and evaluated on SYNTHETIC data. Metrics reflect recovery of the synthetic generating process, not real-world predictive accuracy. Production prioritisation uses the rule-based L\u00d7I score."
+}

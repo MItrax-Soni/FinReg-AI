@@ -1,0 +1,222 @@
+{
+ "task": "gap_detection_element_level",
+ "metrics": {
+  "gap_precision": 1.0,
+  "gap_recall": 1.0,
+  "gap_f1": 1.0,
+  "accuracy": 1.0,
+  "tp": 7,
+  "fp": 0,
+  "fn": 0,
+  "tn": 18,
+  "tested_pairs": 25,
+  "untested_pairs": 9
+ },
+ "rows": [
+  {
+   "document": "meridian_kyc_policy",
+   "element": "periodic_review",
+   "expected": "gap",
+   "engine": "gap"
+  },
+  {
+   "document": "meridian_kyc_policy",
+   "element": "ongoing_monitoring",
+   "expected": "gap",
+   "engine": "gap"
+  },
+  {
+   "document": "meridian_kyc_policy",
+   "element": "customer_identification",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_kyc_policy",
+   "element": "identity_verification",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_kyc_policy",
+   "element": "beneficial_ownership",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_kyc_policy",
+   "element": "risk_categorisation",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_kyc_policy",
+   "element": "enhanced_due_diligence",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_kyc_policy",
+   "element": "record_retention",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "independent_testing",
+   "expected": "gap",
+   "engine": "gap"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "threshold_reporting",
+   "expected": "gap",
+   "engine": "gap"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "aml_program",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "internal_controls",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "designated_officer",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "training",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "transaction_monitoring",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "suspicious_reporting",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_aml_program",
+   "element": "record_retention",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_information_security_policy",
+   "element": "incident_notification",
+   "expected": "gap",
+   "engine": "gap"
+  },
+  {
+   "document": "meridian_information_security_policy",
+   "element": "security_program",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "meridian_information_security_policy",
+   "element": "incident_response",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "meridian_information_security_policy",
+   "element": "access_control",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "meridian_information_security_policy",
+   "element": "vulnerability_management",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "meridian_information_security_policy",
+   "element": "service_provider_oversight",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_information_security_policy",
+   "element": "bcp_dr",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "meridian_outsourcing_policy",
+   "element": "exit_plan",
+   "expected": "gap",
+   "engine": "gap"
+  },
+  {
+   "document": "meridian_outsourcing_policy",
+   "element": "vendor_due_diligence",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_outsourcing_policy",
+   "element": "contract_terms",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "meridian_outsourcing_policy",
+   "element": "ongoing_vendor_monitoring",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "kestrel_privacy_safeguards_policy",
+   "element": "customer_notification",
+   "expected": "gap",
+   "engine": "gap"
+  },
+  {
+   "document": "kestrel_privacy_safeguards_policy",
+   "element": "disposal",
+   "expected": "covered",
+   "engine": "covered"
+  },
+  {
+   "document": "kestrel_privacy_safeguards_policy",
+   "element": "privacy_notice",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "kestrel_privacy_safeguards_policy",
+   "element": "consent_optout",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "kestrel_books_records_procedures",
+   "element": "retention_period",
+   "expected": "covered",
+   "engine": "untested"
+  },
+  {
+   "document": "kestrel_books_records_procedures",
+   "element": "retrievability",
+   "expected": "covered",
+   "engine": "covered"
+  }
+ ],
+ "caveat": "Developer-written synthetic policies and answer key (n small); the semantic element threshold was calibrated on this set. Treat as a regression check, not an accuracy claim."
+}

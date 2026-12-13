@@ -1,0 +1,193 @@
+{
+ "key": "us-31cfr1010.610",
+ "authority": "FINCEN",
+ "jurisdiction": "US",
+ "category": "kyc_cdd",
+ "category_source": "curator",
+ "applicable_entities": [
+  "covered financial institutions"
+ ],
+ "verification_status": "verified_official_source",
+ "snapshot_created_at": "2026-12-13T17:51:20.848789+00:00",
+ "citation": "31 CFR 1010.610",
+ "title": "Due diligence programs for correspondent accounts for foreign financial institutions",
+ "document_url": "https://www.ecfr.gov/current/title-31/section-1010.610",
+ "publication_date": null,
+ "effective_date": "2016-12-23",
+ "last_updated_date": "2016-12-23",
+ "ingestion_method": "official_api",
+ "source_system": "eCFR Versioner API",
+ "date_semantics": "publication_date = earliest Federal Register date in the eCFR source note; effective_date = date the current eCFR version took effect.",
+ "versions": [
+  {
+   "version_label": "eCFR version effective 2016-12-23",
+   "version_date": "2016-12-23",
+   "amendment_date": "2016-12-23",
+   "heading": "§ 1010.610 Due diligence programs for correspondent accounts for foreign financial institutions.",
+   "source_url": "https://www.ecfr.gov/on/2016-12-23/title-31/section-1010.610",
+   "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2016-12-23/title-31.xml?part=1010&section=1010.610",
+   "retrieved_at": "2026-12-13T17:51:20.847949+00:00",
+   "checksum": "6a8acf1280295610c5b38749d6c4201803c51dffe21077e0992e5f3db2f241d9",
+   "source_note": "",
+   "paragraphs": [
+    [
+     "(a) In general. A covered financial institution shall establish a due diligence program that includes appropriate, specific, risk-based, and, where necessary, enhanced policies, procedures, and controls that are reasonably designed to enable the covered financial institution to detect and report, on an ongoing basis, any known or suspected money laundering activity conducted through or involving any correspondent account established, maintained, administered, or managed by such covered financial institution in the United States for a foreign financial institution. The due diligence program required by this section shall be a part of the anti-money laundering program otherwise required by this chapter. Such policies, procedures, and controls shall include:",
+     "text"
+    ],
+    [
+     "(1) Determining whether any such correspondent account is subject to paragraph (b) of this section;",
+     "text"
+    ],
+    [
+     "(2) Assessing the money laundering risk presented by such correspondent account, based on a consideration of all relevant factors, which shall include, as appropriate:",
+     "text"
+    ],
+    [
+     "(i) The nature of the foreign financial institution's business and the markets it serves;",
+     "text"
+    ],
+    [
+     "(ii) The type, purpose, and anticipated activity of such correspondent account;",
+     "text"
+    ],
+    [
+     "(iii) The nature and duration of the covered financial institution's relationship with the foreign financial institution (and any of its affiliates);",
+     "text"
+    ],
+    [
+     "(iv) The anti-money laundering and supervisory regime of the jurisdiction that issued the charter or license to the foreign financial institution, and, to the extent that information regarding such jurisdiction is reasonably available, of the jurisdiction in which any company that is an owner of the foreign financial institution is incorporated or chartered; and",
+     "text"
+    ],
+    [
+     "(v) Information known or reasonably available to the covered financial institution about the foreign financial institution's anti-money laundering record; and",
+     "text"
+    ],
+    [
+     "(3) Applying risk-based procedures and controls to each such correspondent account reasonably designed to detect and report known or suspected money laundering activity, including a periodic review of the correspondent account activity sufficient to determine consistency with information obtained about the type, purpose, and anticipated activity of the account.",
+     "text"
+    ],
+    [
+     "(b) Enhanced due diligence for certain foreign banks. In the case of a correspondent account established, maintained, administered, or managed in the United States for a foreign bank described in paragraph (c) of this section, the due diligence program required by paragraph (a) of this section shall include enhanced due diligence procedures designed to ensure that the covered financial institution, at a minimum, takes reasonable steps to:",
+     "text"
+    ],
+    [
+     "(1) Conduct enhanced scrutiny of such correspondent account to guard against money laundering and to identify and report any suspicious transactions in accordance with applicable law and regulation. This enhanced scrutiny shall reflect the risk assessment of the account and shall include, as appropriate:",
+     "text"
+    ],
+    [
+     "(i) Obtaining and considering information relating to the foreign bank's anti-money laundering program to assess the risk of money laundering presented by the foreign bank's correspondent account;",
+     "text"
+    ],
+    [
+     "(ii) Monitoring transactions to, from, or through the correspondent account in a manner reasonably designed to detect money laundering and suspicious activity; and",
+     "text"
+    ],
+    [
+     "(iii)(A) Obtaining information from the foreign bank about the identity of any person with authority to direct transactions through any correspondent account that is a payable-through account, and the sources and beneficial owner of funds or other assets in the payable-through account.",
+     "text"
+    ],
+    [
+     "(B) For purposes of paragraph (b)(1)(iii)(A) of this section, a payable-through account means a correspondent account maintained by a covered financial institution for a foreign bank by means of which the foreign bank permits its customers to engage, either directly or through a subaccount, in banking activities usual in connection with the business of banking in the United States.",
+     "text"
+    ],
+    [
+     "(2) Determine whether the foreign bank for which the correspondent account is established or maintained in turn maintains correspondent accounts for other foreign banks that use the foreign correspondent account established or maintained by the covered financial institution and, if so, take reasonable steps to obtain information relevant to assess and mitigate money laundering risks associated with the foreign bank's correspondent accounts for other foreign banks, including, as appropriate, the identity of those foreign banks.",
+     "text"
+    ],
+    [
+     "(3)(i) Determine, for any correspondent account established or maintained for a foreign bank whose shares are not publicly traded, the identity of each owner of the foreign bank and the nature and extent of each owner's ownership interest.",
+     "text"
+    ],
+    [
+     "(ii) For purposes of paragraph (b)(3)(i) of this section:",
+     "text"
+    ],
+    [
+     "(A) Owner means any person who directly or indirectly owns, controls, or has the power to vote 10 percent or more of any class of securities of a foreign bank. For purposes of this paragraph (b)(3)(ii)(A):",
+     "text"
+    ],
+    [
+     "(1) Members of the same family shall be considered to be one person; and",
+     "text"
+    ],
+    [
+     "(2) Same family has the meaning provided in § 1010.605(j)(2)(ii).",
+     "text"
+    ],
+    [
+     "(B) Publicly traded means shares that are traded on an exchange or an organized over-the-counter market that is regulated by a foreign securities authority as defined in section 3(a)(50) of the Securities Exchange Act of 1934 (15 U.S.C. 78c(a)(50)).",
+     "text"
+    ],
+    [
+     "(c) Foreign banks to be accorded enhanced due diligence. The due diligence procedures described in paragraph (b) of this section are required for any correspondent account maintained for a foreign bank that operates under:",
+     "text"
+    ],
+    [
+     "(1) An offshore banking license;",
+     "text"
+    ],
+    [
+     "(2) A banking license issued by a foreign country that has been designated as non-cooperative with international anti-money laundering principles or procedures by an intergovernmental group or organization of which the United States is a member and with which designation the U.S. representative to the group or organization concurs; or",
+     "text"
+    ],
+    [
+     "(3) A banking license issued by a foreign country that has been designated by the Secretary as warranting special measures due to money laundering concerns.",
+     "text"
+    ],
+    [
+     "(d) Special procedures when due diligence or enhanced due diligence cannot be performed. The due diligence program required by paragraphs (a) and (b) of this section shall include procedures to be followed in circumstances in which a covered financial institution cannot perform appropriate due diligence or enhanced due diligence with respect to a correspondent account, including when the covered financial institution should refuse to open the account, suspend transaction activity, file a suspicious activity report, or close the account.",
+     "text"
+    ],
+    [
+     "(e) Applicability rules for general due diligence. The provisions of paragraph (a) of this section apply to covered financial institutions as follows:",
+     "text"
+    ],
+    [
+     "(1) General rules—(i) Correspondent accounts established on or after July 5, 2006. Effective July 5, 2006, the requirements of paragraph (a) of this section shall apply to each correspondent account established on or after that date.",
+     "text"
+    ],
+    [
+     "(ii) Correspondent accounts established before July 5, 2006. Effective October 2, 2006, the requirements of paragraph (a) of this section shall apply to each correspondent account established before July 5, 2006.",
+     "text"
+    ],
+    [
+     "(2) Special rules for certain banks. Until the requirements of paragraph (a) of this section become applicable as set forth in paragraph (e)(1) of this section, the due diligence requirements of 31 U.S.C. 5318(i)(1) shall continue to apply to any covered financial institution listed in § 1010.605(e)(1)(i) through (vi).",
+     "text"
+    ],
+    [
+     "(3) Special rules for all other covered financial institutions. The due diligence requirements of 31 U.S.C. 5318(i)(1) shall not apply to a covered financial institution listed in § 1010.605(e)(1)(vii) through (x) until the requirements of paragraph (a) of this section become applicable as set forth in paragraph (e)(1) of this section.",
+     "text"
+    ],
+    [
+     "(f) Applicability rules for enhanced due diligence. The provisions of paragraph (b) of this section apply to covered financial institutions as follows:",
+     "text"
+    ],
+    [
+     "(1) General rules—(i) Correspondent accounts established on or after February 5, 2008. Effective February 5, 2008, the requirements of paragraph (b) of this section shall apply to each correspondent account established on or after such date.",
+     "text"
+    ],
+    [
+     "(ii) Correspondent accounts established before February 5, 2008. Effective May 5, 2008, the requirements of paragraph (b) of this section shall apply to each correspondent account established before February 5, 2008.",
+     "text"
+    ],
+    [
+     "(2) Special rules for certain banks. Until the requirements of paragraph (b) of this section become applicable as set forth in paragraph (f)(1) of this section, the enhanced due diligence requirements of 31 U.S.C. 5318(i)(2) shall continue to apply to any covered financial institutions listed in § 1010.605(e)(1)(i) through (vi).",
+     "text"
+    ],
+    [
+     "(3) Special rules for all other covered financial institutions. The enhanced due diligence requirements of 31 U.S.C. 5318(i)(2) shall not apply to a covered financial institution listed in § 1010.605(e)(1)(vii) through (x) until the requirements of paragraph (b) of this section become applicable, as set forth in paragraph (f)(1) of this section.",
+     "text"
+    ],
+    [
+     "(g) Exemptions—(1) Exempt financial institutions. Except as provided in this section, a financial institution defined in 31 U.S.C. 5312(a)(2) or (c)(1), or § 1010.100(t) is exempt from the requirements of 31 U.S.C. 5318(i)(1) and (i)(2) pertaining to correspondent accounts.",
+     "text"
+    ],
+    [
+     "(2) Other compliance obligations of financial institutions unaffected. Nothing in paragraph (g) of this section shall be construed to relieve a financial institution from its responsibility to comply with any other applicable requirement of law or regulation, including title 31, United States Code, and this chapter.",
+     "text"
+    ]
+   ],
+   "raw_path": "raw/us-31cfr1010.610/2016-12-23.xml"
+  }
+ ]
+}

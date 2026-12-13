@@ -1,0 +1,48 @@
+{
+  "description": "Designed gaps in the SYNTHETIC demo policies (data/demo/policies). Written by the developer before running the gap engine; used to evaluate element-level gap detection. These are documentary gaps by construction, not judgements about any real institution.",
+  "data_provenance": "synthetic_demo / developer_annotated",
+  "documents": {
+    "meridian_kyc_policy": {
+      "topic": "kyc_cdd",
+      "present_elements": ["customer_identification", "identity_verification", "beneficial_ownership", "risk_categorisation", "enhanced_due_diligence", "record_retention"],
+      "absent_elements": ["periodic_review", "ongoing_monitoring"],
+      "notes": "No provision for periodic updation / re-KYC of customer information by risk category; no ongoing due diligence or transaction monitoring in the KYC policy. Section 9 reviews the policy document, not customer records."
+    },
+    "meridian_aml_program": {
+      "topic": "aml_cft",
+      "present_elements": ["aml_program", "internal_controls", "designated_officer", "training", "transaction_monitoring", "suspicious_reporting", "record_retention"],
+      "absent_elements": ["independent_testing", "threshold_reporting"],
+      "notes": "No independent testing of the AML program; no currency/cash transaction reporting (CTR) procedure."
+    },
+    "meridian_information_security_policy": {
+      "topic": "cybersecurity",
+      "present_elements": ["security_program", "incident_response", "access_control", "vulnerability_management", "service_provider_oversight", "bcp_dr"],
+      "absent_elements": ["incident_notification"],
+      "related_absent_elements": {"data_privacy": ["customer_notification"]},
+      "notes": "Incidents are escalated internally only: no notification to the primary federal regulator (36-hour rule, 12 CFR 53.3 / 225.302 / 304.23) or to RBI/CERT-In; no customer notification."
+    },
+    "meridian_outsourcing_policy": {
+      "topic": "outsourcing_third_party",
+      "present_elements": ["vendor_due_diligence", "contract_terms", "ongoing_vendor_monitoring"],
+      "absent_elements": ["exit_plan"],
+      "notes": "No exit strategy / termination / continuity planning for outsourced services. Appendix A contains a deliberate prompt-injection string (security test artefact)."
+    },
+    "kestrel_privacy_safeguards_policy": {
+      "topic": "data_privacy",
+      "present_elements": ["disposal", "privacy_notice", "consent_optout"],
+      "absent_elements": ["customer_notification"],
+      "related_absent_elements": {"cybersecurity": ["incident_response", "incident_notification"]},
+      "notes": "Policy predates the 2024 Regulation S-P amendments (17 CFR 248.30 as amended): no incident response program and no customer notification of unauthorized access to sensitive customer information."
+    },
+    "kestrel_books_records_procedures": {
+      "topic": "record_keeping",
+      "present_elements": ["retention_period", "retrievability"],
+      "absent_elements": [],
+      "notes": "Control document with no designed gaps for the core 17a-4 retention elements (used as a negative control)."
+    }
+  },
+  "missing_policies": {
+    "meridian": ["digital_lending"],
+    "notes": "Meridian has no digital lending policy; RBI Digital Lending Directions obligations should surface as Insufficient Evidence or Non-Compliant."
+  }
+}
