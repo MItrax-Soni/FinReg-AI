@@ -1,0 +1,133 @@
+{
+ "name": "FinReg AI \u2014 Critical regulatory update alerts",
+ "nodes": [
+  {
+   "id": "3bcc73ed-e7ea-5b92-b42d-ea1ad542d860",
+   "name": "FinReg events webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "finreg-events",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "webhookId": "79f95d01-a50e-56a6-aa89-00bcf39b2a49"
+  },
+  {
+   "id": "4a52a0e1-8a0b-5840-b373-798167fcccf9",
+   "name": "Is critical update?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.body.event === 'regulatory_update.detected' && $json.body.payload.updates.some(u => u.severity === 'Critical') }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "3a5b887b-b68e-5966-a38e-8ce9e85892e8",
+   "name": "Format alert",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    520,
+    -80
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a1",
+       "name": "text",
+       "type": "string",
+       "value": "={{ $json.body.payload.updates.filter(u => u.severity === 'Critical').map(u => `CRITICAL ${u.authority}: ${u.title} \u2014 ${u.url}`).join('\\n') }}"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "a24ff16d-a6d6-5a62-b488-e14dd718c1ae",
+   "name": "Send to Slack / e-mail (configure credentials)",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    780,
+    -80
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "FinReg events webhook": {
+   "main": [
+    [
+     {
+      "node": "Is critical update?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is critical update?": {
+   "main": [
+    [
+     {
+      "node": "Format alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format alert": {
+   "main": [
+    [
+     {
+      "node": "Send to Slack / e-mail (configure credentials)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "meta": {
+  "description": "Receives events POSTed by the API (set N8N_WEBHOOK_URL=http://n8n:5678/webhook/finreg-events). Event types: regulatory_update.detected, obligation.escalated, assessment.completed, notification.created. Routes critical updates to a channel."
+ },
+ "tags": [
+  {
+   "name": "finreg-ai"
+  }
+ ]
+}

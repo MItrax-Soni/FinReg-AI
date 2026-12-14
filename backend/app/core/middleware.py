@@ -40,10 +40,14 @@ class CSRFMiddleware(BaseHTTPMiddleware):
     """
 
     SAFE = {"GET", "HEAD", "OPTIONS"}
+    # Login sets the cookie, so it is checked even without one (blocks login CSRF:
+    # a cross-site form signing the victim into an attacker-controlled account).
+    ALWAYS = {"/api/v1/auth/login"}
 
     async def dispatch(self, request: Request, call_next):
-        if (request.method not in self.SAFE and request.url.path.startswith("/api/")
-                and request.cookies.get(settings.cookie_name)
+        path = request.url.path
+        if (request.method not in self.SAFE and path.startswith("/api/")
+                and (request.cookies.get(settings.cookie_name) or path in self.ALWAYS)
                 and not request.headers.get("authorization")
                 and request.headers.get("x-requested-with") != "FinRegAI"):
             return JSONResponse({"detail": "CSRF check failed: missing X-Requested-With header"}, status_code=403)

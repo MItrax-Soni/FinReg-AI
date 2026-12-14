@@ -26,7 +26,9 @@ async function handle<T>(res: Response): Promise<T> {
   const body = ct.includes("application/json") ? await res.json().catch(() => null) : null;
   if (!res.ok) {
     if (res.status === 401 && typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
-      window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
+      // Full reload on session expiry is deliberate: it discards all cached client state.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign(`/login?next=${encodeURIComponent(window.location.pathname)}`);
     }
     throw new ApiError(res.status, messageFrom(body, res.status), body);
   }

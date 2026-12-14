@@ -29,23 +29,25 @@ def _upload(client, headers, name="kyc.txt", data=KYC_POLICY, title="KYC Policy"
 
 
 # ------------------------------------------------------------------ auth
+CSRF = {"X-Requested-With": "FinRegAI"}
+
 class TestAuth:
     def test_health(self, client):
         assert client.get("/api/health").json()["status"] == "ok"
 
     def test_unauthenticated_rejected(self, client):
-        fresh = TestClient(client.app)
+        fresh = TestClient(client.app, headers=CSRF)
         assert fresh.get("/api/v1/regulations").status_code == 401
 
     def test_wrong_password_generic_error(self, client):
-        client = TestClient(client.app)
+        client = TestClient(client.app, headers=CSRF)
         r = client.post("/api/v1/auth/login", json={"email": "viewer@alpha.example.com", "password": "nope"})
         assert r.status_code == 401 and r.json()["detail"] == "Invalid email or password"
         r2 = client.post("/api/v1/auth/login", json={"email": "nobody@alpha.example.com", "password": "nope"})
         assert r2.status_code == 401 and r2.json()["detail"] == r.json()["detail"]
 
     def test_lockout_after_repeated_failures(self, client):
-        client = TestClient(client.app)
+        client = TestClient(client.app, headers=CSRF)
         for _ in range(5):
             client.post("/api/v1/auth/login", json={"email": "lockout@beta.example.com", "password": "bad"})
         r = client.post("/api/v1/auth/login", json={"email": "lockout@beta.example.com", "password": PASSWORD})
@@ -62,13 +64,15 @@ class TestAuth:
         assert client.get("/api/v1/auth/me", headers={"Authorization": tok}).status_code == 401
 
     def test_validation_errors_do_not_echo_password(self, client):
-        client = TestClient(client.app)
+        client = TestClient(client.app, headers=CSRF)
         r = client.post("/api/v1/auth/login", json={"email": "not-an-email", "password": "Sup3rSecret!"})
         assert r.status_code == 422 and "Sup3rSecret" not in r.text
 
     def test_csrf_required_for_cookie_auth(self, client):
         c = TestClient(client.app)
-        assert c.post("/api/v1/auth/login", json={"email": "cco@alpha.example.com", "password": PASSWORD}).status_code == 200
+        creds = {"email": "cco@alpha.example.com", "password": PASSWORD}
+        assert c.post("/api/v1/auth/login", json=creds).status_code == 403  # login CSRF blocked
+        assert c.post("/api/v1/auth/login", json=creds, headers=CSRF).status_code == 200
         assert c.post("/api/v1/notifications/read-all").status_code == 403
         assert c.post("/api/v1/notifications/read-all", headers={"X-Requested-With": "FinRegAI"}).status_code == 200
 

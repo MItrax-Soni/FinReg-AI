@@ -1,0 +1,76 @@
+{
+ "name": "FinReg AI \u2014 Deadline & escalation scan (hourly)",
+ "nodes": [
+  {
+   "id": "cf176aeb-8bd8-5f36-86ed-1753e7cd591c",
+   "name": "Every hour",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "hours",
+       "hoursInterval": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ab8d8553-8c19-5533-83e4-f198b23885b3",
+   "name": "Run deadline scan",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $env.FINREG_API_URL }}/integrations/n8n/deadline-scan",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "X-Service-Token",
+       "value": "={{ $env.FINREG_SERVICE_TOKEN }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 600000
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Every hour": {
+   "main": [
+    [
+     {
+      "node": "Run deadline scan",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "meta": {
+  "description": "Triggers the obligation/task deadline scan. The platform creates notifications and escalations; nothing is auto-resolved."
+ },
+ "tags": [
+  {
+   "name": "finreg-ai"
+  }
+ ]
+}

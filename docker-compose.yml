@@ -1,0 +1,102 @@
+# FinReg AI — full stack: PostgreSQL + pgvector, migrations, API, web app and n8n.
+#   cp .env.example .env   # set POSTGRES_PASSWORD, APP_DB_PASSWORD, JWT_SECRET, SERVICE_TOKEN
+#   docker compose up -d --build
+#   docker compose --profile seed run --rm seed     # optional: load the synthetic demo organisations
+# Web: http://localhost:3000   API docs: http://localhost:8000/api/docs   n8n: http://localhost:5678
+
+x-api-env: &api-env
+  ENVIRONMENT: ${ENVIRONMENT:-production}
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+  LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  SERVICE_TOKEN: ${SERVICE_TOKEN:-}
+  N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+  DEMO_PASSWORD: ${DEMO_PASSWORD:-FinReg-Demo-2026!}
+  # Least-privilege runtime role: row-level security applies to it (superusers bypass RLS).
+  DATABASE_URL: postgresql+psycopg://finreg_app:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@db:5432/finreg
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: finreg
+      POSTGRES_USER: finreg
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/10_app_role.sh:/docker-entrypoint-initdb.d/10_app_role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finreg -d finreg"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    working_dir: /app
+    command: ["alembic", "-c", "backend/alembic.ini", "upgrade", "head"]
+    environment:
+      ENVIRONMENT: production
+      JWT_SECRET: ${JWT_SECRET}
+      # Migrations run as the owner role (creates tables, RLS policies, pgvector extension).
+      DATABASE_URL: postgresql+psycopg://finreg:${POSTGRES_PASSWORD}@db:5432/finreg
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment: *api-env
+    volumes:
+      - appdata:/app/data/uploads
+      - reports:/app/data/reports
+      - models:/app/data/models
+      - hfcache:/app/data/hf-cache
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  seed:
+    profiles: ["seed"]
+    build: { context: ., dockerfile: backend/Dockerfile }
+    working_dir: /app
+    command: ["python", "scripts/seed_demo.py"]
+    environment: *api-env
+    volumes:
+      - appdata:/app/data/uploads
+      - hfcache:/app/data/hf-cache
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    build:
+      context: ./frontend
+      args: { BACKEND_URL: "http://api:8000" }
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+  n8n:
+    image: n8nio/n8n:latest
+    environment:
+      N8N_HOST: localhost
+      GENERIC_TIMEZONE: UTC
+      FINREG_API_URL: http://api:8000/api/v1
+      FINREG_SERVICE_TOKEN: ${SERVICE_TOKEN:-}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    ports: ["5678:5678"]
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./automation/n8n:/workflows:ro
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  appdata:
+  reports:
+  models:
+  hfcache:
+  n8ndata:

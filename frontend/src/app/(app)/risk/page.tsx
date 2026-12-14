@@ -2,10 +2,10 @@
 
 import { Plus, ShieldAlert } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import useSWR from "swr";
 import { RiskHeatmap } from "@/components/charts";
-import { Can, useSession } from "@/components/providers";
+import { Can, useSession, useToast } from "@/components/providers";
 import {
   Badge, Button, Card, Disclaimer, EmptyState, ErrorState, Field, Input, Loading, Modal, OriginBadge, PageHeader, Pager, Select, SeverityBadge,
   Table, Tabs, Textarea,
@@ -79,7 +79,7 @@ function Register({ focus, creating, setCreating }: { focus: string | null; crea
           </>
         )}
       </div>
-      <RiskModal id={sel} onClose={() => setSel(null)} onSaved={() => mutate()} />
+      <RiskModal key={sel ?? "none"} id={sel} onClose={() => setSel(null)} onSaved={() => mutate()} />
       <NewRisk open={creating} onClose={() => setCreating(false)} onSaved={() => mutate()} />
     </Card>
   );
@@ -90,8 +90,12 @@ function RiskModal({ id, onClose, onSaved }: { id: number | null; onClose: () =>
   const { can } = useSession();
   const { data: users } = useSWR<User[]>(id && can("obligations:read") ? "/admin/users" : null);
   const { run, busy } = useAction();
-  const [form, setForm] = useState({ likelihood: 3, impact: 3, control_effectiveness: 0, status: "open", owner_id: "", mitigation: "", rationale: "" });
-  useEffect(() => { if (r) setForm({ likelihood: r.likelihood, impact: r.impact, control_effectiveness: r.control_effectiveness, status: r.status, owner_id: r.owner_id ? String(r.owner_id) : "", mitigation: r.mitigation ?? "", rationale: "" }); }, [r]);
+  type Form = { likelihood: number; impact: number; control_effectiveness: number; status: string; owner_id: string; mitigation: string; rationale: string };
+  // Local edits override the server copy; cleared after a save so the form shows fresh data.
+  const [draft, setForm] = useState<Form | null>(null);
+  const form: Form = draft ?? (r
+    ? { likelihood: r.likelihood, impact: r.impact, control_effectiveness: r.control_effectiveness, status: r.status, owner_id: r.owner_id ? String(r.owner_id) : "", mitigation: r.mitigation ?? "", rationale: "" }
+    : { likelihood: 3, impact: 3, control_effectiveness: 0, status: "open", owner_id: "", mitigation: "", rationale: "" });
   if (!id) return null;
   const save = async () => {
     if (!r) return;
@@ -102,7 +106,7 @@ function RiskModal({ id, onClose, onSaved }: { id: number | null; onClose: () =>
     if (form.status !== r.status) body.status = form.status;
     if (form.owner_id && Number(form.owner_id) !== r.owner_id) body.owner_id = Number(form.owner_id);
     const ok = await run("s", () => api.patch(`/risks/${r.id}`, body), "Risk updated (previous scores kept in history)");
-    if (ok) { mutate(); onSaved(); }
+    if (ok) { setForm(null); mutate(); onSaved(); }
   };
   const editable = can("risks:manage");
   return (
@@ -202,23 +206,27 @@ function Method() {
   const { data, error, isLoading, mutate } = useSWR<{ config: Config; defaults: Config; customised: boolean }>("/risks/config");
   const { can } = useSession();
   const { run, busy } = useAction();
-  const [bands, setBands] = useState<{ min: number; label: string }[]>([]);
-  const [lw, setLw] = useState(0.8);
-  const [iw, setIw] = useState(0.3);
-  useEffect(() => { if (data) { setBands(data.config.bands); setLw(data.config.residual.likelihood_reduction_weight); setIw(data.config.residual.impact_reduction_weight); } }, [data]);
+  const toast = useToast();
+  // Unsaved edits (null = show the stored configuration).
+  const [bandsDraft, setBands] = useState<{ min: number; label: string }[] | null>(null);
+  const [lwDraft, setLw] = useState<number | null>(null);
+  const [iwDraft, setIw] = useState<number | null>(null);
+  const bands = bandsDraft ?? data?.config.bands ?? [];
+  const lw = lwDraft ?? data?.config.residual.likelihood_reduction_weight ?? 0.8;
+  const iw = iwDraft ?? data?.config.residual.impact_reduction_weight ?? 0.3;
   if (error) return <ErrorState error={error} />;
   if (isLoading || !data) return <Loading rows={6} />;
   const editable = can("risk_config:manage");
   const save = async (body: Record<string, unknown>) => {
     const r = await run("save", () => api.put<{ rescored: number }>("/risks/config", body));
-    if (r) { mutate(); alert(`Configuration saved. ${r.rescored} open risk(s) re-scored; previous scores kept in each risk's history.`); }
+    if (r) { setBands(null); setLw(null); setIw(null); mutate(); toast("success", `Configuration saved. ${r.rescored} open risk(s) re-scored; previous scores kept in each risk's history.`); }
   };
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Card title="Scoring methodology">
         <div className="space-y-3 text-sm leading-relaxed text-text-2">
           <p><b className="text-text">Inherent risk</b> = Likelihood (1–5) × Impact (1–5), range 1–25.</p>
-          <p><b className="text-text">Residual risk</b> = L′ × I′ where L′ = L × (1 − {lw} × control effectiveness) and I′ = I × (1 − {iw} × control effectiveness), each rounded and clamped to 1–5.</p>
+          <p><b className="text-text">Residual risk</b> = L′ × I′ where L′ = L − (L − 1) × {lw} × CE and I′ = I − (I − 1) × {iw} × CE (CE = control effectiveness, 0–100%), each rounded and clamped to 1–5.</p>
           <p><b className="text-text">From assessment findings:</b> base likelihood comes from the finding status ({Object.entries(data.config.finding_likelihood).map(([k, v]) => `${k} ${v}`).join(", ")}), +{data.config.missing_element_likelihood_step} per missing element; impact = the regulatory topic’s criticality; documented-control match strength counts as at most 60% control effectiveness.</p>
           <div className="flex flex-wrap gap-2">{data.config.bands.map((b, i) => {
             const hi = i === 0 ? data.config.scale_max ** 2 : data.config.bands[i - 1].min - 1;

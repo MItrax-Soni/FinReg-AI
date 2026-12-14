@@ -62,7 +62,18 @@ class AnthropicProvider(LLMProvider):
         self._client = None
 
     def available(self) -> bool:
-        return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"))
+        if os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"):
+            return True
+        # Opt-in only: the SDK can also resolve credentials from an `ant auth login` profile. We only probe for
+        # that when the operator explicitly sets LLM_PROVIDER=anthropic, so "auto" never starts billing silently.
+        if settings.llm_provider.lower() != "anthropic":
+            return False
+        try:
+            self._get_client()
+            return True
+        except Exception:  # noqa: BLE001 - no resolvable credentials
+            self._client = None
+            return False
 
     def _get_client(self):
         if self._client is None:

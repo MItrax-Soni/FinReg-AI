@@ -1,0 +1,172 @@
+{
+ "name": "FinReg AI \u2014 Weekly compliance digest",
+ "nodes": [
+  {
+   "id": "53d88a5a-5df1-59da-be16-12dcdbcf1375",
+   "name": "Mondays 08:00",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "53135034-2ac5-5cfa-b290-c19393176f11",
+   "name": "Fetch digest",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "={{ $env.FINREG_API_URL }}/integrations/n8n/digest",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "X-Service-Token",
+       "value": "={{ $env.FINREG_SERVICE_TOKEN }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 600000
+    }
+   }
+  },
+  {
+   "id": "0d19a364-fa8b-5af8-ae6e-dceaebf760c2",
+   "name": "Fetch critical updates (7d)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "={{ $env.FINREG_API_URL }}/integrations/n8n/critical-updates?hours=168",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "X-Service-Token",
+       "value": "={{ $env.FINREG_SERVICE_TOKEN }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 600000
+    }
+   }
+  },
+  {
+   "id": "20a9ba60-1d59-594d-9d62-2e15812eab37",
+   "name": "Compose digest",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "d1",
+       "name": "summary",
+       "type": "string",
+       "value": "={{ $('Fetch digest').item.json.organizations.map(o => `${o.organization}: ${o.open_tasks} open tasks (${o.overdue_tasks} overdue), ${o.findings_pending_review} findings pending review`).join('\\n') }}"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "1cacf53c-52c9-569e-9750-c4c5c7f86665",
+   "name": "Deliver digest (configure e-mail/Slack)",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    1040,
+    0
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Mondays 08:00": {
+   "main": [
+    [
+     {
+      "node": "Fetch digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch digest": {
+   "main": [
+    [
+     {
+      "node": "Fetch critical updates (7d)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch critical updates (7d)": {
+   "main": [
+    [
+     {
+      "node": "Compose digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Compose digest": {
+   "main": [
+    [
+     {
+      "node": "Deliver digest (configure e-mail/Slack)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "meta": {
+  "description": "Weekly counts per organisation (no document contents) plus critical/high updates."
+ },
+ "tags": [
+  {
+   "name": "finreg-ai"
+  }
+ ]
+}

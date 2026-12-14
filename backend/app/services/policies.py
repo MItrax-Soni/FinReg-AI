@@ -43,6 +43,17 @@ def validate_upload(filename: str, data: bytes, allowed: set[str] = ALLOWED) -> 
         raise UploadError("File is empty")
     if len(data) > settings.max_upload_mb * 1024 * 1024:
         raise UploadError(f"File exceeds {settings.max_upload_mb} MB limit")
+    # Content must match the declared type (blocks e.g. an executable renamed to .pdf).
+    magic = _MAGIC.get(ext)
+    if magic is not None and not any(data.startswith(m) for m in magic):
+        raise UploadError(f"File content does not match its '{ext}' extension")
+    if ext in _TEXT_TYPES and b"\x00" in data[:8192]:
+        raise UploadError("Text file contains binary content")
+
+
+_MAGIC = {".pdf": [b"%PDF-"], ".docx": [b"PK\x03\x04"], ".xlsx": [b"PK\x03\x04"], ".png": [b"\x89PNG\r\n\x1a\n"],
+          ".jpg": [b"\xff\xd8\xff"], ".jpeg": [b"\xff\xd8\xff"]}
+_TEXT_TYPES = {".txt", ".md", ".csv", ".html", ".htm"}
 
 
 def upload_policy(db: Session, *, org_id: int, user_id: int | None, filename: str, data: bytes, title: str,

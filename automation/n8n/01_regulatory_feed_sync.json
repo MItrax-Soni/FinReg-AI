@@ -1,0 +1,138 @@
+{
+ "name": "FinReg AI \u2014 Regulatory feed sync (every 6h)",
+ "nodes": [
+  {
+   "id": "f6b3ded5-1515-5cd2-a843-6191a6dcdaca",
+   "name": "Every 6 hours",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "hours",
+       "hoursInterval": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "1b84999f-7996-51eb-af63-68fe3cad1a38",
+   "name": "Sync due sources",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $env.FINREG_API_URL }}/integrations/n8n/sync-due",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "X-Service-Token",
+       "value": "={{ $env.FINREG_SERVICE_TOKEN }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 600000
+    }
+   }
+  },
+  {
+   "id": "945727a8-4ce6-51f1-850c-ba68a12822e7",
+   "name": "Any failures?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.synced.filter(s => s.status === 'failed').length }}",
+       "rightValue": 0,
+       "operator": {
+        "type": "number",
+        "operation": "gt"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "09a0d67c-0f5c-5021-ae5e-b83a7ec81108",
+   "name": "Notify ops (configure Slack/e-mail here)",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    780,
+    -80
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Every 6 hours": {
+   "main": [
+    [
+     {
+      "node": "Sync due sources",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Sync due sources": {
+   "main": [
+    [
+     {
+      "node": "Any failures?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Any failures?": {
+   "main": [
+    [
+     {
+      "node": "Notify ops (configure Slack/e-mail here)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "meta": {
+  "description": "Calls the FinReg AI API to sync automated official sources that are due. Failed syncs are surfaced, never hidden."
+ },
+ "tags": [
+  {
+   "name": "finreg-ai"
+  }
+ ]
+}

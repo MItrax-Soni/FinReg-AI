@@ -1,0 +1,12 @@
+.venv
+**/__pycache__
+**/node_modules
+frontend
+.git
+.env
+.env.*
+data/finreg.db*
+data/uploads
+data/reports
+data/hf-cache
+data/models/*.joblib

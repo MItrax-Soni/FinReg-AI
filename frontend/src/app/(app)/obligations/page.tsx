@@ -82,7 +82,8 @@ function Register({ focus, byStatus, onChange }: { focus: string | null; byStatu
   const [edit, setEdit] = useState<RegisterEntry | null>(null);
   useEffect(() => { const t = setTimeout(() => { setF((x) => ({ ...x, q: qIn })); setPage(1); }, 350); return () => clearTimeout(t); }, [qIn]);
   const { data, error, isLoading, mutate } = useSWR<Paged<RegisterEntry>>(`/register${qs({ ...f, jurisdiction: jurisdiction === "ALL" ? "" : jurisdiction, page, page_size: 25 })}`);
-  useEffect(() => { if (focus && data) { const e = data.items.find((x) => String(x.id) === focus); if (e) setEdit(e); } }, [focus, data]);
+  const [focusDismissed, setFocusDismissed] = useState(false);
+  const shown = edit ?? (!focusDismissed && focus && data ? data.items.find((x) => String(x.id) === focus) ?? null : null);
   const set = (k: keyof typeof f, v: string | boolean) => { setF((x) => ({ ...x, [k]: v })); setPage(1); };
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
@@ -126,7 +127,7 @@ function Register({ focus, byStatus, onChange }: { focus: string | null; byStatu
           data={Object.entries(byStatus).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ name: k.replace(" (pending review)", "*"), value: v }))} /> : <Loading />}
         <p className="mt-2 text-[11px] text-text-3">* pending human review of the assessment finding</p>
       </Card>
-      <EntryModal entry={edit} users={users} onClose={() => setEdit(null)} onSaved={() => { mutate(); onChange(); }} />
+      <EntryModal key={shown?.id ?? "none"} entry={shown} users={users} onClose={() => { setEdit(null); setFocusDismissed(true); }} onSaved={() => { mutate(); onChange(); }} />
     </div>
   );
 }
@@ -134,11 +135,11 @@ function Register({ focus, byStatus, onChange }: { focus: string | null; byStatu
 function EntryModal({ entry, users, onClose, onSaved }: { entry: RegisterEntry | null; users: User[]; onClose: () => void; onSaved: () => void }) {
   const { can } = useSession();
   const { run, busy } = useAction();
-  const [form, setForm] = useState({ owner_id: "", business_unit: "", due_date: "", frequency: "", status: "", evidence_status: "", notes: "" });
-  useEffect(() => {
-    if (entry) setForm({ owner_id: entry.owner_id ? String(entry.owner_id) : "", business_unit: entry.business_unit ?? "", due_date: entry.due_date ?? "",
-      frequency: entry.frequency ?? "", status: entry.status, evidence_status: entry.evidence_status, notes: entry.notes ?? "" });
-  }, [entry]);
+  // Parent remounts this component per entry (key), so state is initialised from props once.
+  const [form, setForm] = useState(() => entry
+    ? { owner_id: entry.owner_id ? String(entry.owner_id) : "", business_unit: entry.business_unit ?? "", due_date: entry.due_date ?? "",
+        frequency: entry.frequency ?? "", status: entry.status, evidence_status: entry.evidence_status, notes: entry.notes ?? "" }
+    : { owner_id: "", business_unit: "", due_date: "", frequency: "", status: "", evidence_status: "", notes: "" });
   if (!entry) return null;
   const editable = can("obligations:manage");
   const save = async (mark_reviewed = false) => {
@@ -180,7 +181,8 @@ function Remediation({ focus }: { focus: string | null }) {
   const [sel, setSel] = useState<Task | null>(null);
   const [creating, setCreating] = useState(false);
   const { data, error, isLoading, mutate } = useSWR<Paged<Task>>(`/tasks${qs({ status, mine, overdue, page, page_size: 25 })}`);
-  useEffect(() => { if (focus && data) { const t = data.items.find((x) => String(x.id) === focus); if (t) setSel(t); } }, [focus, data]);
+  const [focusDismissed, setFocusDismissed] = useState(false);
+  const shown = sel ?? (!focusDismissed && focus && data ? data.items.find((x) => String(x.id) === focus) ?? null : null);
   return (
     <Card pad={false} title="Remediation tasks" subtitle="Completion requires a different person to verify (four-eyes) with evidence or notes"
       actions={can("remediation:manage") && <Button size="sm" variant="primary" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setCreating(true)}>New task</Button>}>
@@ -213,7 +215,7 @@ function Remediation({ focus }: { focus: string | null }) {
           </>
         )}
       </div>
-      <TaskModal task={sel} users={users} onClose={() => setSel(null)} onSaved={() => mutate()} />
+      <TaskModal key={shown?.id ?? "none"} task={shown} users={users} onClose={() => { setSel(null); setFocusDismissed(true); }} onSaved={() => mutate()} />
       <NewTask open={creating} users={users} onClose={() => setCreating(false)} onSaved={() => mutate()} />
     </Card>
   );
@@ -222,10 +224,9 @@ function Remediation({ focus }: { focus: string | null }) {
 function TaskModal({ task, users, onClose, onSaved }: { task: Task | null; users: User[]; onClose: () => void; onSaved: () => void }) {
   const { me, can } = useSession();
   const { run, busy } = useAction();
-  const [notes, setNotes] = useState("");
-  const [evidence, setEvidence] = useState<number[]>([]);
+  const [notes, setNotes] = useState(task?.completion_notes ?? "");
+  const [evidence, setEvidence] = useState<number[]>(task?.evidence_ids ?? []);
   const { data: ev } = useSWR<Evidence[]>(task && can("evidence:read") ? "/evidence" : null);
-  useEffect(() => { if (task) { setNotes(task.completion_notes ?? ""); setEvidence(task.evidence_ids ?? []); } }, [task]);
   if (!task) return null;
   const editable = can("remediation:manage");
   const isAssignee = task.assignee_id === me?.user.id;

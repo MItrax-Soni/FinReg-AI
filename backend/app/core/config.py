@@ -3,9 +3,10 @@ from __future__ import annotations
 import secrets
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -21,7 +22,7 @@ class Settings(BaseSettings):
     access_token_minutes: int = 480
     cookie_secure: bool = False
     cookie_name: str = "finreg_session"
-    cors_origins: list[str] = ["http://localhost:3000"]
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
     upload_dir: Path = REPO_ROOT / "data" / "uploads"
     report_dir: Path = REPO_ROOT / "data" / "reports"
     max_upload_mb: int = 20
